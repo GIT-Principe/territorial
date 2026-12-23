@@ -1,0 +1,15 @@
+{
+  "batchId": "SUBSTITUA_POR_UM_ID_UNICO_DO_LOTE",
+  "employees": [
+    {"externalId": "ID_PONTOTEL", "employeeId": "ID_LOCAL_DO_COLABORADOR"}
+  ],
+  "pointRecords": [
+    {"externalId": "ID_PONTOTEL", "date": "2026-11-19", "entry": "08:00", "breakStart": "12:00", "breakEnd": "13:00", "exit": "18:00"}
+  ],
+  "monthlyBalances": [
+    {"externalId": "ID_PONTOTEL", "month": "2026-11", "balanceType": "monthlyMovement", "minutes": 0}
+  ],
+  "hrInfo": [
+    {"externalId": "ID_PONTOTEL", "month": "2026-11", "contract": "INFORMACAO_CONFIRMADA_PELA_FONTE"}
+  ]
+}

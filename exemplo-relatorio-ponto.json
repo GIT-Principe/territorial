@@ -1,0 +1,19 @@
+{
+  "source": "integracao-futura",
+  "records": [
+    {
+      "employeeId": "SUBSTITUA_PELO_ID_CADASTRADO",
+      "date": "2026-11-18",
+      "schedule": "08:00 - 18:00",
+      "entry": "08:07",
+      "exit": "18:05",
+      "bankMinutes": -2,
+      "justifications": {
+        "entry": "Exemplo: problema no aplicativo ao entrar.",
+        "pause": "Exemplo: pausa em atendimento externo.",
+        "return": "Exemplo: esquecimento no retorno.",
+        "exit": "Exemplo: indisponibilidade do sistema na saída."
+      }
+    }
+  ]
+}

@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#065c3b">
+<title>HC | Área de T.I.</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/layout.css">
+<link rel="stylesheet" href="/workspace.css">
+</head>
+<body data-area="ti" class="organized-app">
+<div class="shell">
+<header class="topbar">
+<div class="brand">
+<span class="logo">HC<span class="logo-dot">●</span>
+</span>
+<div class="brand-text">
+<strong>Hospital em Casa</strong>
+<small>Tecnologia e suporte</small>
+</div>
+</div>
+<div class="top-right">
+<span id="wa-pill" class="pill warn">Verificando WhatsApp</span>
+</div>
+</header>
+<nav class="area-nav" aria-label="Áreas do sistema">
+<div class="hc-nav-brand"><span class="hc-nav-mark" aria-hidden="true">HC</span><div><strong>HC RH</strong><small>Gestão de pessoas</small></div></div>
+<span class="hc-nav-label">Operação</span>
+<a class="hc-nav-link" href="/#ocorrencias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9l-6-6H9z"/><path d="M14 3v6h7M8 13h8M8 17h6"/></svg><span>Ocorrências</span></a>
+<a class="hc-nav-link" href="/#funcionarios"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/></svg><span>Colaboradores</span></a>
+<a class="hc-nav-link" href="/liderancas.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M12 8v4M5 15v-3h14v3"/></svg><span>Lideranças</span></a>
+<span class="hc-nav-label">Controle</span>
+<a class="hc-nav-link" href="/relatorios.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4h16v16H4zM8 16v-4m4 4V8m4 8v-6"/></svg><span>Relatórios</span></a>
+<a class="hc-nav-link" href="/documentos.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H5v18h14v-7M9 15l1-4 9-9 3 3-9 9-4 1zM8 18h8"/></svg><span>Documentos</span></a>
+<a class="hc-nav-link" href="/historico.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Histórico</span></a>
+<span class="hc-nav-label">Administração</span>
+<a class="hc-nav-link" href="/ti.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span>T.I.</span></a>
+<div class="hc-nav-footer">Hospital em Casa<br>Automação de ponto</div></nav>
+<main>
+<section class="hero technical-hero">
+<div>
+<div class="eyebrow">
+<span class="live-dot">
+</span> TECNOLOGIA E SUPORTE</div>
+<h1>Central de T.I.</h1>
+<p>Conexões, automação e testes.</p>
+</div>
+<div class="hero-actions">
+<button id="refresh" class="btn ghost" type="button">Atualizar</button>
+<button id="open-dispatch" class="btn primary" type="button">Testar envio de ocorrência</button>
+</div>
+</section>
+<div class="technical-workspace">
+<aside class="workspace-sidebar">
+<span class="workspace-nav-label">ÁREA TÉCNICA</span>
+<nav id="ti-navigation" class="workspace-nav" aria-label="Configurações da T.I.">
+<a href="#whatsapp" data-workspace-link="conexao" data-title="Conexão WhatsApp" data-description="Pareamento e diagnóstico da conexão.">
+<span class="workspace-nav-number" aria-hidden="true">01</span>
+<span>Conexão WhatsApp</span>
+</a>
+<a href="#integracao" data-workspace-link="pontotel" data-title="Pontotel" data-description="Importação e conferência dos dados de ponto.">
+<span class="workspace-nav-number" aria-hidden="true">02</span>
+<span>Pontotel</span>
+</a>
+<a href="#cobrancas" data-workspace-link="justificativas" data-title="Justificativas" data-description="Cobranças, regras e perguntas aos colaboradores.">
+<span class="workspace-nav-number" aria-hidden="true">03</span>
+<span>Justificativas</span>
+</a>
+<a href="#report-delivery" data-workspace-link="relatorios" data-title="Envio dos relatórios" data-description="Quais relatórios enviar, quando e para quem.">
+<span class="workspace-nav-number" aria-hidden="true">04</span>
+<span>Envio dos relatórios</span>
+</a>
+<a href="#destinatarios" data-workspace-link="destinatarios" data-title="Destinatários" data-description="Grupos e contatos que recebem os avisos.">
+<span class="workspace-nav-number" aria-hidden="true">05</span>
+<span>Destinatários</span>
+</a>
+<a href="#testes" data-workspace-link="testes" data-title="Testes de atendimento" data-description="Contas, telefone compartilhado e múltiplas ocorrências.">
+<span class="workspace-nav-number" aria-hidden="true">06</span>
+<span>Testes de atendimento</span>
+</a>
+<a href="#manutencao" data-workspace-link="manutencao" data-title="Manutenção" data-description="Limpeza dos dados da automação.">
+<span class="workspace-nav-number" aria-hidden="true">07</span>
+<span>Manutenção</span>
+</a>
+</nav>
+<a class="workspace-return" href="/">← Espaço do RH</a>
+</aside>
+<div class="workspace-content">
+<div class="workspace-heading">
+<div>
+<span class="section-kicker">CONFIGURAÇÕES</span>
+<h2 id="workspace-title">Conexão WhatsApp</h2>
+<p id="workspace-description">Pareamento e diagnóstico da conexão.</p>
+</div>
+</div>
+<div id="workspace-panes">
+<div data-workspace-pane="conexao" class="workspace-pane" aria-label="Conexão WhatsApp">
+<section class="panel connection" id="whatsapp">
+<div class="panel-heading">
+<div>
+<h2>Status da conexão</h2>
+<p>WhatsApp Web</p>
+</div>
+<span id="wa-state" class="state">Desligado</span>
+</div>
+<div class="qr-frame" id="qr-frame">
+<div class="qr-placeholder">▦<small>O QR aparecerá aqui quando WhatsApp Web estiver ativo</small>
+</div>
+</div>
+<div class="whatsapp-controls">
+<button id="wa-repair" type="button" class="btn ghost">Desconectar e gerar novo QR</button>
+<span id="wa-repair-feedback" class="helper" role="status" aria-live="polite">
+</span>
+</div>
+<div class="connection-info" id="wa-info">Configure <code>WEBJS_ENABLED=true</code> no arquivo .env e reinicie.</div>
+<div class="connection-info">
+<strong>Teste administrativo de envio</strong>
+<p class="helper">Independente dos envios aos funcionários e da PontoTel. Envia apenas conteúdo fictício ao destino administrativo selecionado.</p>
+<label>Destinatário<select id="wa-admin-test-target"><option value="">Carregar destinos do RH e lideranças</option></select></label>
+<div class="whatsapp-controls"><button type="button" class="btn ghost" id="wa-admin-test-load">Carregar destinos</button><button type="button" class="btn ghost" data-wa-admin-test="text">Testar texto</button><button type="button" class="btn ghost" data-wa-admin-test="document">Testar Excel</button><button type="button" class="btn ghost" data-wa-admin-test="image">Testar imagem</button></div>
+<p class="helper" id="wa-admin-test-feedback" role="status" aria-live="polite"></p>
+</div>
+<div class="diagnostics" id="diagnostics">
+<div>Mensagens recebidas: —</div>
+</div>
+<div class="security-strip">
+<span>◈</span> Envios reais dependem de <code>SEND_REAL_WHATSAPP=true</code>.</div>
+</section>
+</div>
+<div data-workspace-pane="pontotel" class="workspace-pane" aria-label="Pontotel">
+<section class="panel report-panel pontotel-workflow" id="integracao">
+  <div class="panel-heading">
+<h2>Integração Pontotel</h2>
+<span class="count-label" id="pontotel-state">Aguardando conexão</span>
+</div>
+  <div id="pontotel-status" class="report-stats" aria-live="polite">
+</div>
+<p id="pontotel-auto-status" class="helper" aria-live="polite">
+</p>
+<p id="pontotel-auth-status" class="helper" aria-live="polite">
+</p>
+<section class="journey-review" aria-labelledby="journey-review-title">
+<h3 id="journey-review-title">Conferir jornada e avisos pendentes</h3>
+<p>Confira um colaborador e uma data, inclusive de dias em que o aplicativo estava desligado. A consulta não importa dados nem envia mensagens.</p>
+<form id="journey-review-form" class="field-row">
+<label class="grow">Colaborador<select id="journey-review-employee" required><option value="">Selecione o colaborador</option></select></label>
+<label>Data da jornada<input id="journey-review-date" type="date" required></label>
+<button class="btn primary" id="journey-review-check" type="submit">Consultar jornada na PontoTel</button>
+</form>
+<p class="helper">Se o aplicativo estava desligado e a ocorrência não foi criada, a rotina atual não busca esse dia automaticamente. Aqui você pode conferir e enviar cada aviso pendente. O envio manual é imediato; os avisos ao RH seguem as configurações existentes.</p>
+<p id="journey-review-feedback" role="status" aria-live="polite"></p>
+<div id="journey-review-result"></div>
+</section>
+  <div class="pontotel-tabs" role="tablist" aria-label="Integração Pontotel">
+<button type="button" id="pontotel-tab-import" role="tab" aria-selected="true" aria-controls="pontotel-panel-import" tabindex="0">Importação</button>
+<button type="button" id="pontotel-tab-compare" role="tab" aria-selected="false" aria-controls="comparar-pontotel" tabindex="-1">Comparar dados</button>
+</div>
+  <section id="pontotel-job-panel" class="pontotel-job" aria-labelledby="pontotel-job-title" hidden="">
+    <div class="pontotel-job-heading">
+<h3 id="pontotel-job-title">Processamento Pontotel</h3>
+<button type="button" id="pontotel-job-cancel" class="btn small" hidden="">Cancelar entre meses</button>
+</div>
+    <p id="pontotel-job-message" role="status" aria-live="polite">
+</p>
+<progress id="pontotel-job-progress" value="0" max="1" aria-label="Meses concluídos">
+</progress>
+<p id="pontotel-job-meta" class="helper">
+</p>
+<div id="pontotel-job-counts" class="report-stats">
+</div>
+<details id="pontotel-job-months">
+<summary>Resultado de cada mês</summary>
+<div class="pontotel-table-wrap">
+<table class="pontotel-month-table">
+<thead>
+<tr>
+<th>Mês</th>
+<th>Situação</th>
+<th>Cadastros novos</th>
+<th>Marcações</th>
+<th>Banco mensal</th>
+<th>Informações de RH</th>
+</tr>
+</thead>
+<tbody id="pontotel-job-month-rows">
+</tbody>
+</table>
+</div>
+</details>
+  </section>
+  <section id="pontotel-panel-import" role="tabpanel" aria-labelledby="pontotel-tab-import" tabindex="0">
+    <p class="helper">Importa cadastros, marcações, banco mensal e registros confirmados de RH da Pontotel. Ajustes manuais do RH são preservados. A importação não envia mensagens.</p>
+    <div class="pontotel-range">
+<label>Mês inicial<input id="pontotel-import-from" type="month" required="" min="1900-01" max="9999-12" data-pontotel-operation="">
+</label>
+<label>Mês final<input id="pontotel-import-to" type="month" required="" min="1900-01" max="9999-12" data-pontotel-operation="">
+</label>
+<button class="btn small" type="button" id="pontotel-sync-preview" data-pontotel-operation="">Conferir importação</button>
+<button class="btn primary" type="button" id="pontotel-sync-import" data-pontotel-operation="">Importar dados reais</button>
+</div>
+    <p class="helper">Selecione até 60 meses. Cada mês é processado por completo e o progresso continua no servidor ao recarregar a página. Cancelar preserva os meses já concluídos.</p>
+<div id="pontotel-sync-feedback" class="pontotel-feedback" role="status" aria-live="polite">
+</div>
+    <details class="advanced">
+<summary>Consultar um mês na API</summary>
+<form id="pontotel-consult-form" class="destination-form">
+<div class="field-row">
+<label>
+<span>Mês</span>
+<input id="pontotel-consult-month" type="month" required="" min="1900-01" max="9999-12" data-pontotel-operation="">
+</label>
+<label class="grow">
+<span>ID do colaborador no Pontotel (opcional)</span>
+<input id="pontotel-consult-employee" type="text" maxlength="160" placeholder="Deixe vazio para consultar todos" data-pontotel-operation="">
+</label>
+<button class="btn small" type="submit" id="pontotel-consult-submit" data-pontotel-operation="">Consultar API</button>
+</div>
+</form>
+<p class="helper">A consulta não importa dados. O ID é opcional e se aplica somente a esta consulta.</p>
+<div id="pontotel-consult-feedback" class="pontotel-feedback" role="status" aria-live="polite">
+</div>
+<div id="pontotel-consult-results">
+</div>
+</details>
+    <details class="advanced">
+<summary>Avançado: validar e importar lote normalizado</summary>
+<div class="report-actions">
+<a class="btn small" href="/exemplo-pontotel.json" target="_blank" rel="noopener">Exemplo do lote normalizado</a>
+</div>
+<p class="helper">Use os IDs corretos da conta e do cadastro local. Este é o contrato de entrada deste sistema, não o formato nativo da API Pontotel. Saldos acumulados não devem ser enviados como movimentação mensal. A importação não envia WhatsApp.</p>
+<label class="pontotel-payload-label" for="pontotel-payload">Lote JSON<textarea id="pontotel-payload" data-pontotel-operation="" rows="9" spellcheck="false" placeholder="{&quot;batchId&quot;:&quot;identificador-unico&quot;,&quot;employees&quot;:[],&quot;pointRecords&quot;:[],&quot;monthlyBalances&quot;:[],&quot;hrInfo&quot;:[]}">
+</textarea>
+</label>
+<div class="report-actions">
+<button class="btn small" type="button" id="pontotel-preview" data-pontotel-operation="">Validar sem importar</button>
+<button class="btn primary" type="button" id="pontotel-import" data-pontotel-operation="" disabled="">Importar lote validado</button>
+</div>
+<div id="pontotel-feedback" role="status" aria-live="polite">
+</div>
+</details>
+    <div class="report-actions">
+<a class="btn small" href="https://apis.pontotel.com.br/v4/redoc" target="_blank" rel="noopener">Documentação da API Pontotel</a>
+</div>
+  </section>
+  <section id="comparar-pontotel" role="tabpanel" aria-labelledby="pontotel-tab-compare" tabindex="0" hidden="">
+    <p class="helper">Confira a fonte Pontotel, o valor salvo pela importação e o valor em uso nos relatórios. Esta aba consulta os dados e preserva os ajustes manuais do RH.</p>
+    <form id="pontotel-compare-form" class="pontotel-range">
+<label>Mês inicial<input id="pontotel-compare-from" type="month" required="" min="1900-01" max="9999-12" data-pontotel-operation="">
+</label>
+<label>Mês final<input id="pontotel-compare-to" type="month" required="" min="1900-01" max="9999-12" data-pontotel-operation="">
+</label>
+<label>Dados a conferir<select id="pontotel-compare-type" data-pontotel-operation="">
+<option value="bank">Banco de horas</option>
+<option value="points">Marcações</option>
+<option value="hr">Informações de RH</option>
+<option value="employees">Cadastros</option>
+</select>
+</label>
+<button class="btn primary" type="submit" data-pontotel-operation="">Comparar com Pontotel</button>
+</form>
+    <div id="pontotel-compare-feedback" class="pontotel-feedback" role="status" aria-live="polite">Selecione o período e os dados para conferir.</div>
+    <div id="pontotel-compare-results" hidden="">
+<p id="pontotel-compare-checked" class="helper">
+</p>
+<div id="pontotel-compare-summary" class="report-stats">
+</div>
+      <form id="pontotel-compare-filters" class="pontotel-compare-filters" role="search">
+<label>Buscar colaborador<input id="pontotel-compare-search" type="search" placeholder="Nome ou identificador" maxlength="200">
+</label>
+<label>Unidade<select id="pontotel-compare-unit">
+<option value="">Todas as unidades</option>
+</select>
+</label>
+<label>Situação<select id="pontotel-compare-status">
+<option value="">Todas as situações</option>
+<option value="equal">Iguais</option>
+<option value="different">Divergentes</option>
+<option value="manual">Ajustes manuais</option>
+<option value="not_imported">Não importados</option>
+<option value="source_missing">Ausentes na fonte</option>
+<option value="unmapped">Sem vínculo</option>
+<option value="review">Conferir</option>
+</select>
+</label>
+<button type="submit" class="btn small">Aplicar filtros</button>
+</form>
+      <div id="pontotel-compare-table-wrap" class="pontotel-table-wrap" tabindex="0" role="region" aria-label="Comparação dos dados Pontotel">
+<table class="pontotel-compare-table">
+<thead>
+<tr>
+<th>Colaborador / unidade</th>
+<th>Mês / data / campo</th>
+<th>Fonte Pontotel</th>
+<th>Salvo</th>
+<th>Em uso</th>
+<th>Situação</th>
+</tr>
+</thead>
+<tbody id="pontotel-compare-rows">
+</tbody>
+</table>
+</div>
+      <div class="pontotel-pagination">
+<span id="pontotel-compare-range">
+</span>
+<div>
+<label>Por página<select id="pontotel-compare-page-size">
+<option>15</option>
+<option selected="">30</option>
+<option>50</option>
+<option>100</option>
+</select>
+</label>
+<button type="button" class="btn small" id="pontotel-compare-prev" aria-label="Página anterior">←</button>
+<span id="pontotel-compare-page">
+</span>
+<button type="button" class="btn small" id="pontotel-compare-next" aria-label="Próxima página">→</button>
+</div>
+</div>
+    </div>
+  </section>
+</section>
+</div>
+<div data-workspace-pane="justificativas" class="workspace-pane" aria-label="Justificativas">
+<section class="panel charging-panel" id="cobrancas">
+<div class="panel-heading">
+<div>
+<h2>Cobranças de justificativas</h2>
+<p>Ao receber a justificativa, a cobrança para e o acompanhamento passa ao RH.</p>
+</div>
+</div>
+<form id="charging-form">
+<div class="charging-grid">
+<label class="check-inline">
+<input type="checkbox" id="charging-enabled"> Ativar lembretes automáticos</label>
+<label>Primeiro lembrete<select id="charging-delay">
+<option value="60">Após 1 hora</option>
+<option value="120" selected="">Após 2 horas</option>
+<option value="240">Após 4 horas</option>
+<option value="none">Somente na manhã seguinte</option>
+</select>
+</label>
+<label>Máximo por ocorrência<select id="charging-max">
+<option value="1">1 — somente solicitação</option>
+<option value="2">2 — solicitação + manhã seguinte</option>
+<option value="3" selected="">3 — solicitação + lembrete + manhã seguinte</option>
+</select>
+</label>
+<label>Último lembrete na manhã seguinte<input type="time" id="charging-next" value="08:30" required="">
+</label>
+<label>Contato permitido a partir de<input type="time" id="charging-from" value="08:00" required="">
+</label>
+<label>Contato permitido até<input type="time" id="charging-to" value="18:30" required="">
+</label>
+<label class="check-inline">
+<input type="checkbox" id="charging-schedule" checked=""> Respeitar dias de trabalho e início da jornada</label>
+<label class="check-inline">
+<input type="checkbox" id="charging-rh" checked=""> Marcar para o RH ao atingir o limite sem resposta</label>
+</div>
+<p class="helper">Mensagens são reunidas por telefone e dia, com uma justificativa individual por registro. Alterar a regra não reinicia a cobrança de ocorrências já respondidas. A ativação vale para novas solicitações.</p>
+<button type="submit" class="btn primary">Salvar regra de cobrança</button>
+<div id="charging-feedback" role="status" aria-live="polite">
+</div>
+</form>
+</section>
+<section class="panel" id="configuracoes">
+<div class="panel-heading">
+<div>
+<h2>Regras de envio</h2>
+<p>Controle o que será disparado automaticamente.</p>
+</div>
+</div>
+        <div class="toggle-list">
+<label class="toggle-row">
+<span>
+<strong>Avisar falta de batida</strong>
+<small>Enviar aos destinatários que marcaram “Falta de batida”.</small>
+</span>
+<input id="send-missing" type="checkbox">
+</label>
+<label class="toggle-row">
+<span>
+<strong>Encaminhar justificativas</strong>
+<small>Quando o funcionário concluir a conversa.</small>
+</span>
+<input id="auto-forward" type="checkbox">
+</label>
+<label class="toggle-row">
+<span>
+<strong>Permitir avisos manuais de teste a grupos/contatos</strong>
+<small>Desativado por segurança. Avisos manuais são identificados como TESTE, não como ponto real.</small>
+</span>
+<input id="allow-test-targets" type="checkbox">
+</label>
+</div>
+        <button class="btn primary" id="save-settings" type="button">Salvar regras de envio</button>
+        
+        
+        
+      </section>
+<section class="panel" id="opcoes">
+<div class="panel-heading">
+<div>
+<h2>Opções e mensagens do bot</h2>
+<p>Edite os motivos e marque quais exigem justificativa por texto ou áudio.</p>
+</div>
+<button class="btn small" id="add-reason" type="button">+ Nova opção</button>
+</div>
+        <div class="reason-column-head">
+<span>Motivo exibido no WhatsApp</span>
+<span>Exigir justificativa</span>
+</div>
+<div id="reasons" class="reason-list">
+</div>
+<p class="helper">Se desmarcar, o funcionário escolhe o motivo e o bot conclui o protocolo automaticamente. Se marcar, solicita um texto ou áudio para transcrição.</p>
+        <details class="advanced">
+<summary>Editar textos enviados pelo bot</summary>
+<div class="message-editor">
+<label>Saudação<textarea id="message-introduction" rows="2">
+</textarea>
+</label>
+<label>Pergunta principal<textarea id="message-question" rows="3">
+</textarea>
+</label>
+<label>Solicitação do complemento<textarea id="message-detail" rows="3">
+</textarea>
+</label>
+<label>Mensagem de confirmação<textarea id="message-confirmation" rows="4">
+</textarea>
+</label>
+<p class="helper">Variáveis disponíveis: <code>{{nome}}</code>, <code>{{data}}</code>, <code>{{tipo}}</code>, <code>{{protocolo}}</code>, <code>{{motivo}}</code>.</p>
+</div>
+</details>
+        <button class="btn primary" id="save-options" type="button">Salvar opções e mensagens</button>
+  <details class="advanced occurrence-style-editor" id="occurrence-message-editor">
+<summary>Editar mensagens de ocorrências e saldo do dia</summary>
+    <p class="helper">Edite os textos, emojis e quebras de linha. Use *negrito* e _itálico_. A lista de ocorrências e os números são preenchidos automaticamente.</p>
+    <div class="occurrence-style-layout">
+<div class="occurrence-style-fields">
+      <label>Parte da mensagem<select id="occurrence-message-part" disabled="">
+<option>Carregando…</option>
+</select>
+</label>
+      <label>Texto e formatação<textarea id="occurrence-message-text" rows="9" maxlength="2000" disabled="">
+</textarea>
+</label>
+      <p class="helper" id="occurrence-message-variables">
+</p>
+      <div class="report-actions">
+<button class="btn primary" type="button" id="occurrence-message-save" disabled="">Salvar mensagem</button>
+<button class="btn small" type="button" id="occurrence-message-default" disabled="">Usar texto padrão</button>
+</div>
+      <div id="occurrence-message-feedback" role="status" aria-live="polite">
+</div>
+    </div>
+<div class="occurrence-style-preview">
+<label>Ver a etapa<select id="occurrence-message-stage">
+<option value="menu">Escolha da ocorrência</option>
+<option value="selection">Depois de escolher</option>
+<option value="detail">Pedido de justificativa</option>
+<option value="bankBalance">Justificar saldo do dia</option>
+<option value="complete">Após concluir: próximas pendentes</option>
+</select>
+</label>
+<small class="occurrence-preview-disclaimer">PRÉVIA DE EXEMPLO · sem envio · pessoas e datas ilustrativas</small>
+<div id="occurrence-message-preview" class="occurrence-chat-preview" aria-live="polite">Carregando prévia…</div>
+</div>
+</div>
+  </details>
+      </section>
+</div>
+<div data-workspace-pane="relatorios" class="workspace-pane" aria-label="Envio dos relatórios">
+<section class="panel report-panel" id="report-delivery">
+<div class="panel-heading">
+<h2>Agendamentos e acompanhamento</h2>
+<span class="count-label">Horário de Brasília</span>
+</div>
+<div id="report-delivery-state" class="report-stats" aria-live="polite">
+<div>
+<strong>—</strong>
+<span>Carregando acompanhamento...</span>
+</div>
+</div>
+<p class="helper" id="report-delivery-message">
+</p>
+<p class="helper" id="report-delivery-freshness" aria-live="polite">
+</p>
+<details class="advanced">
+<summary>Histórico dos últimos envios e falhas</summary>
+<div id="report-delivery-history" class="pontotel-table-wrap" aria-live="polite">Sem tentativas registradas.</div>
+</details>
+<form id="report-settings">
+<div id="report-schedules" class="report-schedules">Carregando agendamentos...</div>
+<label class="check-inline">
+<input type="checkbox" id="report-summary-image"> Enviar imagens de resumo junto ao Excel de ponto, com pendências e justificativas</label>
+<div class="report-actions">
+<button class="btn primary" type="submit">Salvar agendamentos</button>
+</div>
+</form>
+<p class="helper">Use Adicionar horário/período para criar envios independentes do mesmo relatório. Dias 29, 30 ou 31 em meses mais curtos: envio no último dia do mês. O servidor precisa permanecer ligado.</p>
+<p class="helper">A consulta à Pontotel é atualizada antes de gerar o relatório. Registro ausente continua pendente.</p>
+<details class="advanced report-message-details" id="report-messages">
+<summary>Mensagens dos relatórios</summary>
+<p class="helper">Edite o texto que acompanha cada relatório. Salvar a mensagem não envia WhatsApp nem ativa agendamentos.</p>
+<div class="report-message-editor">
+<label>Relatório<select id="report-message-type">
+<option value="ponto">Ponto · Sidney</option>
+<option value="ponto-semanal">Resumo semanal do ponto · reincidências</option>
+<option value="banco-mensal">Banco de horas · Mensal</option>
+<option value="prazos">Contratos, faltas, atestados e exames</option>
+<option value="faltas">Faltas · Sidney</option>
+</select>
+</label>
+<label>Mensagem (até 4.000 caracteres)<textarea id="report-message-text" rows="7" maxlength="4000" disabled="">
+</textarea>
+</label>
+<p class="helper" id="report-message-variables">Carregando variáveis disponíveis…</p>
+<div class="report-message-preview">
+<strong>Prévia de EXEMPLO · sem envio</strong>
+<p class="helper">Os nomes, datas e números abaixo são exemplos locais e não representam os dados recebidos.</p>
+<pre id="report-message-preview" aria-live="polite">Carregando mensagem…</pre>
+</div>
+<div class="report-actions">
+<button class="btn primary" id="report-message-save" type="button" disabled="">Salvar mensagem</button>
+</div>
+<div id="report-message-feedback" role="status" aria-live="polite">
+</div>
+</div>
+</details>
+<details class="advanced manual-report">
+<summary>Enviar agora</summary>
+<div class="manual-report-fields">
+<label>Relatório<select id="report-send-type">
+<option value="ponto">Ponto · Sidney</option>
+<option value="ponto-semanal">Resumo semanal do ponto · reincidências</option>
+<option value="banco-mensal">Banco de horas · Mensal</option>
+<option value="prazos">Contratos, faltas, atestados e exames</option>
+<option value="faltas">Faltas · Sidney</option>
+</select>
+</label>
+<label>Data de referência<input type="date" id="report-date" required="">
+</label>
+<button type="button" class="btn small" id="report-send">Enviar aos destinatários selecionados</button>
+</div>
+<label class="check-inline">
+<input type="checkbox" id="report-send-tests"> Enviar prévia com testes</label>
+<p class="helper">O resumo semanal considera a segunda a domingo da data escolhida e envia Excel e todas as imagens. Os destinatários são os selecionados no agendamento do próprio relatório.</p>
+</details>
+</section>
+</div>
+<div data-workspace-pane="destinatarios" class="workspace-pane" aria-label="Destinatários">
+<section class="panel" id="destinatarios">
+<div class="panel-heading">
+<div>
+<h2>Quem recebe os avisos</h2>
+<p>Escolha grupos e contatos diferentes para cada tipo de notificação.</p>
+</div>
+<button class="btn small" id="load-groups" type="button">↻ Buscar grupos</button>
+</div>
+        <form id="destination-form" class="destination-form">
+          <div class="field-row">
+<label>
+<span>Tipo</span>
+<select name="type" id="dest-type">
+<option value="group">Grupo do WhatsApp</option>
+<option value="phone">Contato individual</option>
+</select>
+</label>
+<label class="grow">
+<span>Grupo / contato</span>
+<select name="group" id="group-select">
+<option value="">Conecte o WhatsApp e busque os grupos</option>
+</select>
+<input name="phone" id="dest-phone" placeholder="5522999999999" hidden="" inputmode="numeric">
+</label>
+</div>
+          <div class="field-row">
+<label class="grow">
+<span>Nome de exibição</span>
+<input name="name" id="dest-name" placeholder="Ex.: RH e Direção" required="" maxlength="90">
+</label>
+<button class="btn primary" type="submit">+ Incluir</button>
+</div>
+        </form>
+        <div class="notice-soft">Selecione o que cada grupo ou contato recebe. <strong>Falta de batida</strong> é uma ocorrência para verificar — não uma falta confirmada.</div>
+        <div id="destinations" class="destination-list">
+</div>
+      </section>
+</div>
+<div data-workspace-pane="testes" class="workspace-pane" aria-label="Testes de atendimento">
+<section class="panel" id="testes">
+<div class="panel-heading">
+<div>
+<h2>Contas de teste</h2>
+<p>Números usados para conferir o funcionamento do bot.</p>
+</div>
+<span class="count-label" id="test-count">0 contas</span>
+</div>
+        <form id="test-form" class="form-inline">
+<label>
+<span>Nome</span>
+<input name="name" placeholder="Ex.: Teste RH" required="" maxlength="80">
+</label>
+<label>
+<span>WhatsApp (55 + DDD)</span>
+<input name="phone" placeholder="5522999999999" required="" inputmode="numeric">
+</label>
+<button class="btn primary" type="submit">+ Adicionar</button>
+</form>
+        <div id="test-accounts" class="account-list">
+</div>
+<p class="helper">O número de teste deve ser diferente do número conectado ao WhatsApp. Salve a conta, marque como autorizada e clique em Enviar para abrir a seleção. O envio ocorrerá no WhatsApp real conectado.</p>
+      </section>
+<section class="panel scenario-panel" id="testar-cenarios">
+  <div class="panel-heading">
+<div>
+<h2>Testar atendimento</h2>
+<p>Telefone compartilhado e várias ocorrências, com as mesmas perguntas do bot.</p>
+</div>
+<span class="count-label">Somente contas de teste</span>
+</div>
+  <div class="scenario-layout">
+<form id="scenario-form">
+<fieldset id="scenario-fields">
+    <div class="field-row">
+<label class="grow">Cenário<select id="scenario-mode">
+<option value="multiple">Várias ocorrências por pessoa</option>
+<option value="shared">Pessoas no mesmo telefone</option>
+<option value="combined">Mesmo telefone + várias ocorrências</option>
+</select>
+</label>
+<label>Data<input id="scenario-date" type="date" required="">
+</label>
+</div>
+    <div class="scenario-field-title">Quem vai participar</div>
+<div id="scenario-accounts" class="scenario-accounts">
+</div>
+    <p class="helper">Para duas pessoas no mesmo número, use “Outra pessoa neste telefone” em <a href="#testes">Contas de teste</a>, cadastre o segundo nome e selecione as duas contas no cenário.</p>
+    <div class="scenario-field-title">Registros para testar</div>
+<div class="scenario-types">
+      <label>
+<input type="checkbox" name="scenario-type" value="Entrada não registrada" checked=""> Entrada</label>
+<label>
+<input type="checkbox" name="scenario-type" value="Intervalo não registrado"> Pausa</label>
+<label>
+<input type="checkbox" name="scenario-type" value="Retorno de intervalo não registrado"> Volta da pausa</label>
+<label>
+<input type="checkbox" name="scenario-type" value="Saída não registrada" checked=""> Saída</label>
+    </div>
+<div id="scenario-preview" class="notice-soft" aria-live="polite">
+</div>
+    <button type="submit" class="btn primary" id="scenario-prepare">Preparar teste</button>
+  </fieldset>
+</form>
+<aside class="scenario-guide">
+<strong>Como conferir no WhatsApp</strong>
+<ol>
+<li>Prepare e confira as pessoas e os registros.</li>
+<li>Clique em <b>Enviar teste pelo WhatsApp</b>. Será enviado um menu por telefone.</li>
+<li>Responda com o número da ocorrência. Depois escolha o motivo e envie texto ou áudio, quando solicitado.</li>
+<li>Digite <b>menu</b> para escolher outra ocorrência.</li>
+</ol>
+<p>Preparar não envia mensagem. Cenários são marcados como TESTE e não entram nos relatórios oficiais nem encaminham respostas aos grupos do RH.</p>
+</aside>
+</div>
+  <div id="scenario-feedback" role="status" aria-live="polite">
+</div>
+
+  <div class="panel-separator">
+</div>
+<div class="panel-heading">
+<h3>Acompanhar os testes</h3>
+<button type="button" class="btn small" id="scenario-refresh">Atualizar testes</button>
+</div>
+  <div id="scenario-runs">Nenhum cenário preparado.</div>
+</section>
+</div>
+<div data-workspace-pane="manutencao" class="workspace-pane" aria-label="Manutenção">
+<section class="panel maintenance-panel" id="manutencao">
+<div class="panel-heading">
+<div>
+<h2>Manutenção</h2>
+<p>Limpeza dos dados da automação.</p>
+</div>
+</div>
+<h3>Limpar dados de automação</h3>
+<p class="muted">Faz backup antes da limpeza. Não desconecta o WhatsApp e não apaga números, opções ou destinatários.</p>
+<div class="cleanup-actions">
+<button type="button" class="btn small" data-clear="historico">Limpar histórico</button>
+<button type="button" class="btn small" data-clear="ocorrencias">Limpar ocorrências</button>
+<button type="button" class="btn danger" data-clear="operacao">Zerar dados operacionais</button>
+</div>
+</section>
+</div>
+</div>
+</div>
+</div>
+<footer>HC · Tecnologia da Informação <span>Conexão, diagnóstico e manutenção</span>
+</footer>
+</main>
+</div>
+<dialog id="dispatch-dialog" class="dispatch-dialog">
+  <div class="dialog-head">
+<div>
+<h2>Enviar aviso pelo WhatsApp</h2>
+<p class="muted">Escolha somente contas cadastradas neste ambiente. Não há dados da Pontotel neste envio.</p>
+</div>
+<button type="button" id="dispatch-close" class="btn small">Fechar</button>
+</div>
+  <form id="dispatch-form">
+    <div class="dispatch-fields">
+<label>Data da ocorrência<input id="dispatch-date" type="date" required="">
+</label>
+<label>Registro a consultar<select id="dispatch-type">
+<option>Entrada não registrada</option>
+<option>Saída não registrada</option>
+<option>Intervalo não registrado</option>
+<option>Retorno de intervalo não registrado</option>
+</select>
+</label>
+</div>
+    <div class="dispatch-list-head">
+<strong>Destinatários do aviso</strong>
+<span id="dispatch-selected-count">0 selecionados</span>
+</div>
+<div class="dispatch-list" id="dispatch-list">
+</div>
+    <div class="dispatch-preferences">
+<label class="check-inline">
+<input id="dispatch-restart" type="checkbox"> Reiniciar conversa pendente (caso exista)</label>
+<label class="check-inline">
+<input id="dispatch-notify" type="checkbox"> Avisar também os grupos/contatos configurados (teste)</label>
+</div>
+    <p class="helper">Se já houver uma conversa pendente e você não marcar reinício, o bot retoma esse protocolo. Mensagens manuais serão identificadas como TESTE.</p>
+    <div id="dispatch-feedback" role="status" aria-live="polite">
+</div>
+    <div class="dispatch-actions">
+<button type="button" class="btn ghost" id="dispatch-cancel">Cancelar</button>
+<button class="btn primary" type="submit" id="dispatch-submit">Enviar para selecionados</button>
+</div>
+  </form>
+</dialog>
+<dialog id="case-dialog" class="case-dialog">
+<div class="dialog-head">
+<h2>Detalhes da ocorrência</h2>
+<button type="button" id="case-dialog-close" class="btn small">Fechar</button>
+</div>
+<div id="case-dialog-content">
+</div>
+</dialog>
+<div id="toast" role="status" aria-live="polite" hidden="">
+</div>
+<script src="/rh-lists.js" defer="">
+</script>
+<script src="/occurrence-messages.js" defer="">
+</script>
+<script src="/ui-navigation.js" defer="">
+</script>
+<script src="/app.js" defer="">
+</script>
+<script src="/http-json.js" defer></script>
+<script src="/journey-review.js" defer></script>
+
+</body>
+</html>
